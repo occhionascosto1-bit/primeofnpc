@@ -46,6 +46,22 @@
 </style>
 </head>
 <body>
+<div id="homeScreen" style="position:fixed;inset:0;background:#F4EFE6;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#FAF7F2;border:1px solid #B8B0A0;border-radius:14px;padding:28px 24px;max-width:440px;width:100%;box-shadow:0 12px 32px rgba(0,0,0,0.18);text-align:center;">
+    <h1 style="margin:0 0 8px;font-size:28px;color:#1E1E2E;">PRIMEOFNPC</h1>
+    <p style="margin:0 0 20px;font-size:14px;color:#444;line-height:1.5;">Questo programma non è Flowgorithm ma può essere aperto con esso.<br><b>Creato da Kevin.</b></p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button onclick="startNewFromHome()" style="background:#0084FF;color:#FFF;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;">➕ Crea nuovo progetto</button>
+      <button onclick="openFromHome()" style="background:#EAE2D3;color:#111;border:1px solid #B8B0A0;border-radius:8px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;">📂 Apri progetto (.fprg)</button>
+      <button onclick="document.getElementById('dlInfo').style.display='block'" style="background:#EAE2D3;color:#111;border:1px solid #B8B0A0;border-radius:8px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;">⬇ Scarica / Installa App</button>
+    </div>
+    <div id="dlInfo" style="display:none;margin-top:16px;padding:12px;background:#FFF3CD;border:1px solid #FFEEBA;border-radius:8px;font-size:12px;color:#664D03;text-align:left;line-height:1.45;">
+      <b>📱 Telefono (iPhone / Android):</b> apri questo sito e premi <i>"Aggiungi a schermata Home"</i>.<br><br>
+      <b>💻 Windows / Linux / Mac:</b> clicca <i>"Installa App"</i> in alto nel browser oppure scarica la versione Desktop.<br>
+      <b>⚠️ Avviso per Mac:</b> macOS potrebbe bloccare l'app al primo avvio perché non ha la licenza Apple Developer. Per aprirla: <i>Impostazioni di Sistema → Privacy e sicurezza → Apri comunque</i>.
+    </div>
+  </div>
+</div>
 <div class="topbar" id="topbar"></div>
 <div id="canvasWrap"><svg id="svg"></svg></div>
 <input type="file" id="fileInput" accept=".fprg,.xml" style="display:none">
@@ -60,7 +76,7 @@
   </div>
 </div>
 <script>
-// Questo programma non è Flowgorithm ma può essere aperto con ciò.
+// Questo programma non è Flowgorithm ma può essere aperto con esso.
 // Questo programma è stato creato da Kevin.
 
 const T = {
@@ -93,6 +109,7 @@ function renderTopbar() {
   const t = T[lang];
   const tb = document.getElementById("topbar");
   tb.innerHTML = `
+    <button onclick="showHomeWeb()">🏠 Home</button>
     <button onclick="newProj()">${t.new}</button>
     <button onclick="document.getElementById('fileInput').click()">${t.open}</button>
     <button onclick="exportFprg()">${t.export}</button>
@@ -268,6 +285,11 @@ function saveDlg(path, idx, type, isEdit) {
   closeDlg(); redraw();
 }
 
+
+function showHomeWeb() { document.getElementById("homeScreen").style.display = "flex"; }
+function startNewFromHome() { newProj(); document.getElementById("homeScreen").style.display = "none"; }
+function openFromHome() { document.getElementById("fileInput").click(); }
+
 function newProj() { stopExec(); blocks = []; redraw(); }
 
 function evalExpr(expr, env, isOut=false) {
@@ -359,7 +381,23 @@ function exportFprg() {
     return "";
   }).join("\n");
 
-  const xml = `<?xml version="1.0" encoding="utf-8"?>\n<flowgorithm fileversion="4.2">\n    <attributes>\n        <attribute name="name" value="PRIMEOFNPC"/>\n        <attribute name="authors" value="Kevin - Questo programma non è Flowgorithm ma può essere aperto con ciò. Questo programma è stato creato da Kevin."/>\n        <attribute name="about" value=""/>\n        <attribute name="saved" value=""/>\n        <attribute name="created" value=""/>\n        <attribute name="edited" value=""/>\n    </attributes>\n    <function name="Main" type="None" variable="">\n        <parameters/>\n        <body>\n${ser(blocks, 3)}\n        </body>\n    </function>\n</flowgorithm>`;
+  const xml = `<?xml version="1.0" encoding="utf-8"?>\n<flowgorithm fileversion="4.2">\n    <attributes>\n        <attribute name="name" value="PRIMEOFNPC"/>\n        <attribute name="authors" value="Kevin - Questo programma non è Flowgorithm ma può essere aperto con esso. Questo programma è stato creato da Kevin."/>\n        <attribute name="about" value=""/>\n        <attribute name="saved" value=""/>\n        <attribute name="created" value=""/>\n        <attribute name="edited" value=""/>\n    </attributes>\n    <function name="Main" type="None" variable="">\n        <parameters/>\n        <body>
+<div id="homeScreen" style="position:fixed;inset:0;background:#F4EFE6;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#FAF7F2;border:1px solid #B8B0A0;border-radius:14px;padding:28px 24px;max-width:440px;width:100%;box-shadow:0 12px 32px rgba(0,0,0,0.18);text-align:center;">
+    <h1 style="margin:0 0 8px;font-size:28px;color:#1E1E2E;">PRIMEOFNPC</h1>
+    <p style="margin:0 0 20px;font-size:14px;color:#444;line-height:1.5;">Questo programma non è Flowgorithm ma può essere aperto con esso.<br><b>Creato da Kevin.</b></p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button onclick="startNewFromHome()" style="background:#0084FF;color:#FFF;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;">➕ Crea nuovo progetto</button>
+      <button onclick="openFromHome()" style="background:#EAE2D3;color:#111;border:1px solid #B8B0A0;border-radius:8px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;">📂 Apri progetto (.fprg)</button>
+      <button onclick="document.getElementById('dlInfo').style.display='block'" style="background:#EAE2D3;color:#111;border:1px solid #B8B0A0;border-radius:8px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;">⬇ Scarica / Installa App</button>
+    </div>
+    <div id="dlInfo" style="display:none;margin-top:16px;padding:12px;background:#FFF3CD;border:1px solid #FFEEBA;border-radius:8px;font-size:12px;color:#664D03;text-align:left;line-height:1.45;">
+      <b>📱 Telefono (iPhone / Android):</b> apri questo sito e premi <i>"Aggiungi a schermata Home"</i>.<br><br>
+      <b>💻 Windows / Linux / Mac:</b> clicca <i>"Installa App"</i> in alto nel browser oppure scarica la versione Desktop.<br>
+      <b>⚠️ Avviso per Mac:</b> macOS potrebbe bloccare l'app al primo avvio perché non ha la licenza Apple Developer. Per aprirla: <i>Impostazioni di Sistema → Privacy e sicurezza → Apri comunque</i>.
+    </div>
+  </div>
+</div>\n${ser(blocks, 3)}\n        </body>\n    </function>\n</flowgorithm>`;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([xml], { type: "application/xml" }));
   a.download = "algoritmo.fprg"; a.click();
@@ -381,7 +419,7 @@ document.getElementById("fileInput").addEventListener("change", e => {
       if (tag === "for") return { type:"FOR", var:c.getAttribute("variable"), start:c.getAttribute("start"), end:c.getAttribute("end"), step:c.getAttribute("step")||"1", body:parse(c) };
     }).filter(Boolean);
     const body = doc.querySelector("function[name='Main'] > body");
-    if (body) { blocks = parse(body); redraw(); }
+    if (body) { blocks = parse(body); redraw(); document.getElementById("homeScreen").style.display = "none"; }
   };
   r.readAsText(f);
 });
