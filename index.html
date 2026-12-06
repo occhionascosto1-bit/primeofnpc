@@ -15,8 +15,8 @@
   .topbar button, .topbar select { background: #FAF7F2; border: 1px solid #C4BCB0; border-radius: 4px; padding: 4px 9px; font-size: 12px; color: #222; cursor: pointer; white-space: nowrap; }
   .topbar button:hover { background: #E8DFD0; }
   #installBtn { background: #0084FF; color: #FFF; border-color: #006ACC; font-weight: bold; display: none; }
-  #canvasWrap { flex: 1; overflow: auto; position: relative; background: #FFFFFF; }
-  svg { display: block; margin: 0 auto; min-width: 100%; min-height: 100%; }
+  #canvasWrap { flex: 1; overflow-x: hidden; overflow-y: auto; position: relative; background: #FFFFFF; }
+  svg { display: block; margin: 0 auto; width: 100%; max-width: 100%; }
   .arrow-hit { stroke: transparent; stroke-width: 22; cursor: pointer; }
   .arrow-vis { stroke: #333; stroke-width: 1.5; pointer-events: none; transition: stroke 0.15s; }
   .arrow-group:hover .arrow-vis { stroke: #E67E22; stroke-width: 2.8; }
@@ -48,7 +48,7 @@
 <body>
 <div id="homeScreen" style="position:fixed;inset:0;background:#F4EFE6;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;">
   <div style="background:#FAF7F2;border:1px solid #B8B0A0;border-radius:14px;padding:28px 24px;max-width:440px;width:100%;box-shadow:0 12px 32px rgba(0,0,0,0.18);text-align:center;">
-    <h1 style="margin:0 0 8px;font-size:28px;color:#1E1E2E;">PRIMEOFNPC</h1>
+    <img src="icon.svg" style="width:68px;height:68px;margin-bottom:8px;"><h1 style="margin:0 0 8px;font-size:26px;color:#1E1E2E;">PRIMEOFNPC</h1>
     <p style="margin:0 0 20px;font-size:14px;color:#444;line-height:1.5;">Questo programma non è Flowgorithm ma può essere aperto con esso.<br><b>Creato da Kevin.</b></p>
     <div style="display:flex;flex-direction:column;gap:10px;">
       <button onclick="startNewFromHome()" style="background:#0084FF;color:#FFF;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;">➕ Crea nuovo progetto</button>
@@ -64,7 +64,7 @@
 </div>
 <div class="topbar" id="topbar"></div>
 <div id="canvasWrap"><svg id="svg"></svg></div>
-<input type="file" id="fileInput" accept=".fprg,.xml" style="display:none">
+<input type="file" id="fileInput"  style="display:none">
 <div class="menu-popup" id="insertMenu"></div>
 <div class="menu-popup" id="blockMenu"></div>
 <div class="modal-bg" id="dlgBg"><div class="modal" id="dlgBox"></div></div>
@@ -217,7 +217,7 @@ function redraw() {
   const endY = drawBranch(blocks, 500, 68, "blocks");
   drawNode(500, endY, 110, 38, t.end, "#E2B6FF", "#9B59B6", "oval", "", -1, false);
   svg.setAttribute("viewBox", `0 0 1000 ${endY + 90}`);
-  svg.style.width = `${1000 * zoom}px`;
+  svg.style.width = `${Math.min(100, 100 * zoom)}%`;
   svg.innerHTML = els.join("");
 }
 
@@ -293,6 +293,7 @@ function openFromHome() { document.getElementById("fileInput").click(); }
 function newProj() { stopExec(); blocks = []; redraw(); }
 
 function evalExpr(expr, env, isOut=false) {
+  expr = expr.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
   if (isOut && expr.includes("&")) return expr.split("&").map(p => evalExpr(p.trim(), env, false)).join("");
   const js = expr.replace(/\^/g, "**").replace(/\band\b/gi, "&&").replace(/\bor\b/gi, "||");
   return Function(...Object.keys(env), `"use strict"; return (${js});`)(...Object.values(env));
@@ -384,7 +385,7 @@ function exportFprg() {
   const xml = `<?xml version="1.0" encoding="utf-8"?>\n<flowgorithm fileversion="4.2">\n    <attributes>\n        <attribute name="name" value="PRIMEOFNPC"/>\n        <attribute name="authors" value="Kevin - Questo programma non è Flowgorithm ma può essere aperto con esso. Questo programma è stato creato da Kevin."/>\n        <attribute name="about" value=""/>\n        <attribute name="saved" value=""/>\n        <attribute name="created" value=""/>\n        <attribute name="edited" value=""/>\n    </attributes>\n    <function name="Main" type="None" variable="">\n        <parameters/>\n        <body>
 <div id="homeScreen" style="position:fixed;inset:0;background:#F4EFE6;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;">
   <div style="background:#FAF7F2;border:1px solid #B8B0A0;border-radius:14px;padding:28px 24px;max-width:440px;width:100%;box-shadow:0 12px 32px rgba(0,0,0,0.18);text-align:center;">
-    <h1 style="margin:0 0 8px;font-size:28px;color:#1E1E2E;">PRIMEOFNPC</h1>
+    <img src="icon.svg" style="width:68px;height:68px;margin-bottom:8px;"><h1 style="margin:0 0 8px;font-size:26px;color:#1E1E2E;">PRIMEOFNPC</h1>
     <p style="margin:0 0 20px;font-size:14px;color:#444;line-height:1.5;">Questo programma non è Flowgorithm ma può essere aperto con esso.<br><b>Creato da Kevin.</b></p>
     <div style="display:flex;flex-direction:column;gap:10px;">
       <button onclick="startNewFromHome()" style="background:#0084FF;color:#FFF;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;">➕ Crea nuovo progetto</button>
@@ -424,6 +425,7 @@ document.getElementById("fileInput").addEventListener("change", e => {
   r.readAsText(f);
 });
 
+if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) document.getElementById("homeScreen").style.display = "none";
 renderTopbar(); redraw();
 </script>
 </body>
