@@ -1,4 +1,4 @@
-const CACHE_NAME = 'primeofnpc-v5';
+const CACHE_NAME = 'primeofnpc-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png', './icon.svg'];
 
 self.addEventListener('install', (e) => {
